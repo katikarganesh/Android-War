@@ -233,7 +233,7 @@ intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 applicationContext.startActivity(intent)
 ```
 
-**Important interview point:** When starting an Activity from a non-Activity Context, you generally need `FLAG_ACTIVITY_NEW_TASK`.
+**Important point:** When starting an Activity from a non-Activity Context, you generally need `FLAG_ACTIVITY_NEW_TASK`.
 
 ---
 
@@ -261,7 +261,7 @@ Here:
 - ContextWrapper delegates Context operations to the base Context.
 - We can extend its functionality.
 
-**Interview Answer:** ContextWrapper allows us to modify or extend Context behavior without directly modifying the original Context implementation.
+**Note** ContextWrapper allows us to modify or extend Context behavior without directly modifying the original Context implementation.
 
 ---
 
@@ -287,13 +287,11 @@ val dialog = AlertDialog.Builder(themedContext)
 dialog.show()
 ```
 
-**Interview Answer:** ContextThemeWrapper provides theme-specific functionality over an existing Context.
+**Note:** ContextThemeWrapper provides theme-specific functionality over an existing Context.
 
 ---
 
 ## 7. How Do You Get Context in Different Android Components?
-
-This is another important interview question.
 
 | Component | How to Access Context |
 |---|---|
@@ -377,8 +375,6 @@ Here, we pass Context from Activity or Fragment when creating the adapter.
 
 ## 8. What is Context Memory Leak?
 
-This is a very important question for experienced Android developers.
-
 A memory leak happens when an object retains a reference to another object even though that object should no longer be needed.
 
 ### Example of Memory Leak
@@ -426,7 +422,7 @@ object MySingleton {
 
 Now, we store Application Context instead of Activity Context.
 
-**Interview Point:** Never unnecessarily store an Activity Context in a singleton, static variable, or long-lived object.
+**Important Point:** Never unnecessarily store an Activity Context in a singleton, static variable, or long-lived object.
 
 Note: Application Context can prevent this particular Activity leak, but it does not automatically make every singleton or lifecycle design safe.
 
@@ -484,7 +480,7 @@ As a result:
 
 ---
 
-# 11. Top 10 Android Context Interview Questions and Answers
+# 11. Top 10 Android Context Questions and Answers
 
 ### Q1. Is Context an interface or an abstract class?
 
@@ -540,58 +536,5 @@ Toast.makeText(
 
 **Answer:** Application Context remains available as long as the application process remains alive. Destroying an Activity does not destroy the Application Context.
 
----
-
-# 12. Quick Revision – Android Context Cheat Sheet
-
-| Concept | Key Point |
-|---|---|
-| Context | Abstract class |
-| Activity Context | Specific Activity lifecycle |
-| Application Context | Application process scope |
-| ContextWrapper | Wraps another Context |
-| ContextThemeWrapper | Adds theme support |
-| Activity Context | Suitable for dialogs and themed UI |
-| Application Context | Suitable for long-lived objects |
-| Memory Leak | Avoid retaining Activity Context in Singleton |
-| Fragment Context | `requireContext()` |
-| View Context | `context` |
-| Service Context | `this` |
-
-### Important Things to Remember
-
-1. Never unnecessarily hold Activity Context inside a Singleton.
-2. Use Activity Context for Activity-specific UI operations.
-3. Use Application Context for long-lived application-wide operations.
-4. Use `FLAG_ACTIVITY_NEW_TASK` when starting an Activity from Application Context.
-5. Context is an abstract class, not an interface.
-6. Application Context lives as long as the application process, not necessarily forever.
-
----
-
-# 13. Best Interview Answer – What is Android Context?
-
-If an interviewer asks, "What is Context in Android?", you can give this answer:
-
-"Context is an abstract class in Android that provides access to application-specific resources and system services. It acts as a bridge between our application and the Android operating system.
-
-We mainly work with Activity Context and Application Context.
-
-Activity Context is associated with a particular Activity lifecycle and is useful for UI-related operations such as displaying dialogs and inflating themed layouts.
-
-Application Context is associated with the application process lifecycle and is useful for long-lived operations such as database initialization and SharedPreferences.
-
-We should be careful while using Activity Context in Singleton classes because retaining an Activity reference can cause memory leaks."
-
----
-
-## Final Interview Preparation Recommendation
-
-Don't just memorize the definition. Make sure you understand these four topics deeply:
-
-1. Activity Context vs Application Context.
-2. Context class hierarchy.
-3. Context memory leaks.
-4. Context usage in Activity, Fragment, Service and Adapter.
 
 These four topics cover a significant portion of practical Context-related Android interview discussions.
