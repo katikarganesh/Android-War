@@ -96,10 +96,10 @@ fun CounterScreen() {
 }
 ```
 ### Why This Works Well
-Immutability: Each update creates a new CounterState object instead of mutating the old one.
-Copy method: Only the changed property is updated, while others remain intact.
-Predictable recomposition: Compose sees the new state object and re-renders correctly.
-Readability: The intent of updates is clear and concise.
+1. <b>Immutability:</b> Each update creates a new CounterState object instead of mutating the old one.
+2. <b>Copy method:</b> Only the changed property is updated, while others remain intact.
+3. <b>Predictable recomposition:</b> Compose sees the new state object and re-renders correctly.
+4. <b>Readability:</b> The intent of updates is clear and concise.
 
 > Key Takeaway
 >
