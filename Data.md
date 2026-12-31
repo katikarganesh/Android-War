@@ -58,4 +58,50 @@ fun main() {
 > 
 > Id: 1, Name: Alice
 > 
-> 676767 
+> 676767
+
+
+<br>
+<br>
+<br>
+
+## How do data classes work with copy() in state management?
+```kotlin
+// Define immutable UI state
+data class CounterState(
+    val count: Int = 0,
+    val isEnabled: Boolean = true
+)
+
+@Composable
+fun CounterScreen() {
+    var state by remember { mutableStateOf(CounterState()) }
+
+    Column {
+        Text("Count: ${state.count}")
+
+        Button(
+            onClick = { state = state.copy(count = state.count + 1) },
+            enabled = state.isEnabled
+        ) {
+            Text("Increment")
+        }
+
+        Button(
+            onClick = { state = state.copy(isEnabled = !state.isEnabled) }
+        ) {
+            Text(if (state.isEnabled) "Disable" else "Enable")
+        }
+    }
+}
+```
+### Why This Works Well
+Immutability: Each update creates a new CounterState object instead of mutating the old one.
+Copy method: Only the changed property is updated, while others remain intact.
+Predictable recomposition: Compose sees the new state object and re-renders correctly.
+Readability: The intent of updates is clear and concise.
+
+> Key Takeaway
+>
+> Data classes + copy() are the backbone of state-driven UI in Kotlin. They make your Compose code clean, immutable, and easy to debug.
+
