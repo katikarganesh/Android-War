@@ -79,7 +79,3 @@ Only a single instance is present in the entire task.
 
 Let's assume **D** is `singleInstance`. **D** is always the single and only member of a task.
 
-```kotlin
-val mIntent = Intent(...)
-intent.setFlag(Intent...)
-```
