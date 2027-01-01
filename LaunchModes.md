@@ -20,6 +20,7 @@ Launch mode is an instruction for Android OS which specifies how the activity sh
 This is the default mode of an activity if not specified. In other words, you can create the same activity multiple times in the same task as well as in a different task.
 
 **Example Stack Flow:**
+
 <img width="700" height="350" alt="2" src="https://github.com/user-attachments/assets/ccf54217-5564-43f9-bc16-4df81a45eec8" />
 
 ---
@@ -30,6 +31,7 @@ If the instance of an activity already exists at the top of the stack, a new ins
 > **Note:** If the instance of an activity is not present at the top of the stack, then a new instance will be created.
 
 **Example Stack Flow:**
+
 <img width="700" height="350" alt="3" src="https://github.com/user-attachments/assets/6ab01eca-348f-4087-92fc-186d0f822a29" />
 
 
@@ -39,29 +41,16 @@ If the instance of an activity already exists at the top of the stack, a new ins
 Only one instance of an activity exists.
 
 **Example Stack Flow:**
-* `[A]`
-* Start `B` → `[A, B]`
-* Start `C` → `[A, B, C]`
-* Start `D` → `[A, B, C, D]`
-* Start `B` → `[A, B]`
+
+<img width="700" height="350" alt="4" src="https://github.com/user-attachments/assets/4bb38958-cc99-4212-a5b6-b616f8c4e6e2" />
 
 And hence, **C** and **D** will be destroyed.
 
 ### Task Affinity
 **Task affinity:** It means an activity will be launched in a separate task.
 
-#### Single Task without Task Affinity
-* **Task 1:** `[A]`
-* Start `B` → **Task 1:** `[A, B]`
-* Start `C` → **Task 1:** `[A, B, C]`
-* Start `D` → **Task 1:** `[A, B, C, D]`
-* Start `B` → **Task 1:** `[A, B]` *(C and D are destroyed)*
+<img width="700" height="900" alt="5" src="https://github.com/user-attachments/assets/f4e63f5c-c6f2-4258-b461-49267f5450b8" />
 
-#### Single Task with Task Affinity
-* **Task 1:** `[A]`
-* Start `B` → **Task 2:** `[B]`
-* Start `C` → **Task 2:** `[B, C]`
-* Start `B` → **Task 2:** `[B]` *(C is destroyed)*
 
 * By default, all activities share the same affinity (package name).
 * Task affinity is the affinity of the activity that created it (also called the root activity).
@@ -76,8 +65,7 @@ And hence, **C** and **D** will be destroyed.
         android:taskAffinity="com.something" />
 </application>
 ```
-* **Activity A:** `com.myapp`
-* **Activity B:** `com.something`
+<img width="700" height="350" alt="7" src="https://github.com/user-attachments/assets/9c9ff11a-d854-4930-8a96-47dc0380754f" />
 
 ---
 
@@ -85,8 +73,9 @@ And hence, **C** and **D** will be destroyed.
 Only a single instance is present in the entire task.
 
 **Example Stack Flow:**
-* **Task 1:** `[A, B, C]`
-* Start `D` (where `D` is `singleInstance`) → **Task 2:** `[D]`
+
+<img width="700" height="350" alt="6" src="https://github.com/user-attachments/assets/31f94bc3-481f-4369-8de1-acdf2b92b63c" />
+
 
 Let's assume **D** is `singleInstance`. **D** is always the single and only member of a task.
 
