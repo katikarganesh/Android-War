@@ -3,10 +3,7 @@
 Launch mode is an instruction for Android OS which specifies how the activity should be launched.
 
 ### Foreground & Back Stack Flow
-* **Initial:** Foreground: `A` | Back Stack: *(empty)*
-* **Start B:** Foreground: `B` | Back Stack: `A`
-* **Start C:** Foreground: `C` | Back Stack: `B`, `A`
-* **Navigate Back:** Foreground: `B` | Back Stack: `A`
+<img width="700" height="350" alt="Gemini_Generated_Image_b9247f349f3ff2d7" src="https://github.com/user-attachments/assets/d318d10a-4773-4cc5-812a-07d5c3d40304" />
 
 * **Task:** It is a collection of activities that a user interacts with when performing a certain task.
 * **Back Stack:** Activities are arranged in the order in which each activity is opened. This maintained stack is called the back stack.
@@ -23,11 +20,7 @@ Launch mode is an instruction for Android OS which specifies how the activity sh
 This is the default mode of an activity if not specified. In other words, you can create the same activity multiple times in the same task as well as in a different task.
 
 **Example Stack Flow:**
-* `[A]`
-* Start `B` → `[A, B]`
-* Start `C` → `[A, B, C]`
-* Start `D` → `[A, B, C, D]`
-* Start `D` → `[A, B, C, D, D]`
+<img width="700" height="350" alt="2" src="https://github.com/user-attachments/assets/ccf54217-5564-43f9-bc16-4df81a45eec8" />
 
 ---
 
@@ -37,11 +30,8 @@ If the instance of an activity already exists at the top of the stack, a new ins
 > **Note:** If the instance of an activity is not present at the top of the stack, then a new instance will be created.
 
 **Example Stack Flow:**
-* `[A]`
-* Start `B` → `[A, B]`
-* Start `C` → `[A, B, C]`
-* Start `D` → `[A, B, C, D]`
-* Start `D` → `[A, B, C, D]` *(existing top instance `D` is reused)*
+<img width="700" height="350" alt="3" src="https://github.com/user-attachments/assets/6ab01eca-348f-4087-92fc-186d0f822a29" />
+
 
 ---
 
