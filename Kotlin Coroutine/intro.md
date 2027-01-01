@@ -1,2 +1,2 @@
-# Hariom
+# Hariom Ganesh
 
