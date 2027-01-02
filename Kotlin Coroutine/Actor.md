@@ -3,7 +3,7 @@
 ### What is an Actor?
 Actors in Kotlin coroutines are a **design pattern built on top of channels**. They provide a way to encapsulate **state and behavior** inside a coroutine, ensuring that all interactions with that state happen **sequentially and safely** without explicit locks or synchronization.
 
-- What is an Actor?An actor is a coroutine that has a mailbox (channel).
+- An actor is a coroutine that has a mailbox (channel).
 - Other coroutines communicate with it by sending messages into its channel.
 - The actor processes messages one at a time, ensuring thread-safe state updates.
 - This is inspired by the Actor Model in concurrency theory.
